@@ -1,12 +1,12 @@
 #include <stdint.h>
 
-#define TE_RETURN_NONE 0
-#define TE_RETURN_SUCCESS 1
-#define TE_RETURN_FAILURE 2
+#define TE_RETURN_SUCCESS 0
+#define TE_RETURN_FAILURE 1
+#define TE_RETURN_UNDEFINED 2
 
 int utf32StringToUtf8String(uint32_t* utf32, uint16_t* utf16) {
-  int returnValue = TE_RETURN_NONE;
-  for(size_t utf32Index = UINTMAX_C(0), utf16Index = UINTMAX_C(0); returnValue == TE_RETURN_NONE; ++utf32Index) {
+  int returnValue = TE_RETURN_UNDEFINED;
+  for(size_t utf32Index = UINTMAX_C(0), utf16Index = UINTMAX_C(0); returnValue == TE_RETURN_UNDEFINED; ++utf32Index) {
     if(utf32[utf32Index] == UINT32_C(0b00000000'00000000'00000000'00000000)) //if the current utf32 character is the null byte, tell the loop to stop after writing it to the utf16 string
       returnValue = TE_RETURN_SUCCESS;
     if(utf32[utf32Index] <= UINT32_C(0b00000000'00000000'11111111'11111111)) //if the current utf32 character is within the range of the lower 16 bits, just copy it
@@ -23,8 +23,8 @@ int utf32StringToUtf8String(uint32_t* utf32, uint16_t* utf16) {
 }
 
 int utf32StringToUtf8String(uint32_t* utf32, uint8_t* utf8) {
-  int returnValue = TE_RETURN_NONE;
-  for(size_t utf32Index = UINTMAX_C(0), utf8Index = UINTMAX_C(0); returnValue == TE_RETURN_NONE; ++utf32Index) {
+  int returnValue = TE_RETURN_UNDEFINED;
+  for(size_t utf32Index = UINTMAX_C(0), utf8Index = UINTMAX_C(0); returnValue == TE_RETURN_UNDEFINED; ++utf32Index) {
     if(utf32[utf32Index] == UINT32_C(0b00000000'00000000'00000000'00000000)) //if the current utf32 character is the null byte, tell the loop to stop after writing it to the utf16 string
       returnValue = TE_RETURN_SUCCESS;
     if(utf32[utf32Index] <= UINT32_C(0b00000000'00000000'00000000'01111111)) //if the current utf32 character is within the range of a 1 byte utf8 character, just copy it
