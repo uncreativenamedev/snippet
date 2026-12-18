@@ -4,7 +4,7 @@
 #define TE_RETURN_FAILURE 1
 #define TE_RETURN_UNDEFINED 2
 
-int utf32StringToUtf8String(uint32_t* utf32, uint16_t* utf16) {
+int utf32StringToUtf16String(uint32_t* utf32, uint16_t* utf16) {
   int returnValue = TE_RETURN_UNDEFINED;
   for(size_t utf32Index = UINTMAX_C(0), utf16Index = UINTMAX_C(0); returnValue == TE_RETURN_UNDEFINED; ++utf32Index) {
     if(utf32[utf32Index] == UINT32_C(0b00000000'00000000'00000000'00000000)) //if the current utf32 character is the null byte, tell the loop to stop after writing it to the utf16 string
