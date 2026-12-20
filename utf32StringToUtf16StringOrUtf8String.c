@@ -1,3 +1,4 @@
+//in an actual program, the max path size will be user-decided, and there will be one operating system path per file to be opened.
 #include <stdint.h>
 
 #define TE_OPERATING_SYSTEM_WINDOWS 0
